@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mamtas Café — Menu</title>
+  <style>
+    :root{
+      --bg: #fff;
+      --fg: #000;
+      --muted: #666;
+      --accent: #000;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--fg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .card{
+      width:980px;
+      max-width:96%;
+      background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--accent);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      height:64px;
+      width:64px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:22px;
+      border:2px solid var(--fg);
+    }
+    h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:0.2px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:4px;
+    }
+
+    .actions{
+      text-align:right;
+    }
+    .table-pill{
+      display:inline-block;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:999px;
+      border:2px solid var(--fg);
+      font-size:14px;
+      background:transparent;
+    }
+
+    main{ margin-top:12px; }
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+    }
+
+    .menu-section{
+      border:1px dashed rgba(0,0,0,0.08);
+      border-radius:10px;
+      padding:14px;
+      background:transparent;
+    }
+    .menu-section h3{ margin:0 0 10px 0; font-size:18px; }
+    .item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 6px;
+      border-bottom:1px solid rgba(0,0,0,0.03);
+    }
+    .item:last-child{ border-bottom:0 }
+    .item .meta{ display:flex; gap:10px; align-items:center; }
+    .tag{
+      font-size:12px;
+      padding:6px 8px;
+      border-radius:999px;
+      border:1px solid var(--fg);
+      font-weight:700;
+      min-width:54px;
+      text-align:center;
+    }
+    .name{ font-weight:600; }
+    .desc{ font-size:12px; color:var(--muted); margin-top:4px; }
+
+    .price{ font-weight:700; min-width:72px; text-align:right; }
+
+    .order-btn{
+      margin-top:18px;
+      display:inline-block;
+      padding:12px 18px;
+      border-radius:10px;
+      border:2px solid var(--fg);
+      background:var(--fg);
+      color:var(--bg);
+      text-decoration:none;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    footer{ margin-top:18px; color:var(--muted); font-size:13px; text-align:center; }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:1000;
+      padding:20px;
+    }
+    .modal{
+      width:100%;
+      max-width:680px;
+      background:var(--bg);
+      color:var(--fg);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.3);
+    }
+    .modal h2{ margin:0 0 8px 0; }
+    .form-row{ display:flex; gap:8px; margin-bottom:12px; }
+    .form-row > * { flex:1 }
+    input[type="text"], input[type="tel"], textarea{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #ddd;
+      border-radius:8px;
+      font-size:14px;
+      outline:none;
+    }
+    .items-list{
+      max-height:260px;
+      overflow:auto;
+      margin-bottom:10px;
+      border-radius:8px;
+      border:1px solid #eee;
+      padding:8px;
+    }
+    .order-item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:8px;
+      border-bottom:1px dashed rgba(0,0,0,0.04);
+    }
+    .qty-controls{ display:flex; align-items:center; gap:8px; }
+    .qty-controls button{
+      width:28px; height:28px; border-radius:6px; border:1px solid #ccc; background:transparent; cursor:pointer;
+      font-weight:700;
+    }
+    .small{
+      font-size:13px; color:var(--muted)
+    }
+
+    .modal-actions{
+      display:flex;
+      gap:8px;
+      justify-content:flex-end;
+      margin-top:10px;
+    }
+    .btn{
+      padding:10px 14px;
+      border-radius:8px;
+      border:2px solid var(--fg);
+      background:transparent;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn.primary{
+      background:var(--fg);
+      color:var(--bg);
+    }
+
+    /* Thank you */
+    .thank{
+      text-align:center;
+      padding:18px;
+    }
+
+    /* Responsive */
+    @media (max-width:760px){
+      .menu-grid{ grid-template-columns:1fr; }
+      header{ flex-direction:column; align-items:flex-start; gap:12px; }
+      .actions{ width:100%; text-align:left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">MC</div>
+        <div>
+          <h1>Mamtas Café</h1>
+          <div class="sub">Simple. Clean. Black &amp; White.</div>
+        </div>
+      </div>
+      <div class="actions">
+        <div>Table: <span id="table-pill" class="table-pill">—</span></div>
+        <button id="open-order" class="order-btn" style="margin-top:10px">Order Now</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="menu-grid">
+        <section class="menu-section" id="veg-section">
+          <h3>Veg Delights</h3>
+          <div id="veg-list"></div>
+        </section>
+
+        <section class="menu-section" id="nonveg-section">
+          <h3>Non-Veg Specials</h3>
+          <div id="nonveg-list"></div>
+        </section>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px">
+        <div class="small">Tip: Scan QR on table — table number populates automatically.</div>
+        <div>
+          <a class="order-btn" id="open-order-2">Place Order</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      © Mamtas Café — Menu generated for table <span id="table-foot">—</span>
+    </footer>
+  </div>
+
+  <!-- Modal / Popup -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="modal-content">
+        <h2 id="modal-title">Place Your Order</h2>
+        <div class="small" id="table-in-modal">Table: —</div>
+
+        <div style="height:10px"></div>
+
+        <div class="items-list" id="items-container">
+          <!-- items dynamically injected -->
+        </div>
+
+        <div class="form-row">
+          <input type="text" id="cust-name" placeholder="Your name (optional)">
+          <input type="tel" id="cust-phone" placeholder="Phone (optional)">
+        </div>
+        <textarea id="cust-note" rows="2" placeholder="Any special instructions (optional)"></textarea>
+
+        <div class="modal-actions">
+          <button class="btn" id="close-modal">Close</button>
+          <button class="btn primary" id="submit-order">Submit Order</button>
+        </div>
+      </div>
+
+      <div id="thankyou" style="display:none">
+        <div class="thank">
+          <h3>Thanks! Your order is received</h3>
+          <p class="small">We recorded your order and the kitchen will start preparing it soon.</p>
+          <pre id="order-summary" style="text-align:left;display:inline-block;margin-top:12px;padding:10px;border:1px dashed #ddd;border-radius:8px;"></pre>
+          <div style="margin-top:12px; display:flex; gap:8px; justify-content:center;">
+            <button class="btn" id="copy-order">Copy</button>
+            <button class="btn" id="email-order">Open Email</button>
+            <button class="btn primary" id="close-thanks">Close</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /************* Configuration: define your menu here *************/
+    const MENU = {
+      veg: [
+        { id: 'v1', name: 'Paneer Butter Masala', price: 180, desc: 'Creamy paneer in buttery gravy' },
+        { id: 'v2', name: 'Dal Tadka', price: 120, desc: 'Yellow lentils tempered with spices' },
+        { id: 'v3', name: 'Veg Biryani', price: 160, desc: 'Fragrant rice, vegetables & spices' },
+        { id: 'v4', name: 'Butter Naan', price: 30, desc: 'Soft, buttery flatbread' }
+      ],
+      nonveg: [
+        { id: 'n1', name: 'Chicken Curry', price: 220, desc: 'Home-style chicken curry' },
+        { id: 'n2', name: 'Mutton Rogan Josh', price: 350, desc: 'Slow-cooked mutton in spices' },
+        { id: 'n3', name: 'Fish Fry', price: 240, desc: 'Crispy spiced fish' },
+        { id: 'n4', name: 'Egg Curry', price: 140, desc: 'Boiled eggs in rich gravy' }
+      ]
+    };
+    /***************************************************************/
+
+    // Helper: format INR
+    const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+
+    // Render menu lists
+    function renderList(containerId, items, isVeg){
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      items.forEach(it => {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `
+          <div>
+            <div class="name">${it.name}</div>
+            <div class="desc">${it.desc}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <div class="price">${fmt(it.price)}</div>
+            <div class="tag">${isVeg ? 'VEG' : 'NON'}</div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    renderList('veg-list', MENU.veg, true);
+    renderList('nonveg-list', MENU.nonveg, false);
+
+    // Read table number from URL param
+    const params = new URLSearchParams(location.search);
+    const tableNum = params.get('table') || params.get('t') || '1'; // default to 1 if not provided
+    document.getElementById('table-pill').textContent = tableNum;
+    document.getElementById('table-foot').textContent = tableNum;
+    document.getElementById('table-in-modal').textContent = 'Table: ' + tableNum;
+
+    // Modal logic
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+    const itemsContainer = document.getElementById('items-container');
+    const openButtons = [document.getElementById('open-order'), document.getElementById('open-order-2')];
+
+    function openModal(){
+      // build items list with qty controls
+      itemsContainer.innerHTML = '';
+      const all = [...MENU.veg, ...MENU.nonveg];
+      all.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'order-item';
+        row.dataset.id = it.id;
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700">${it.name}</div>
+            <div class="small">${fmt(it.price)} • ${it.desc}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end">
+            <div class="qty-controls">
+              <button class="qty-minus" title="Decrease">−</button>
+              <div style="min-width:28px; text-align:center" class="qty">0</div>
+              <button class="qty-plus" title="Increase">+</button>
+            </div>
+          </div>
+        `;
+        // handlers
+        row.querySelector('.qty-plus').addEventListener('click', () => {
+          const q = row.querySelector('.qty');
+          q.textContent = String(Number(q.textContent) + 1);
+        });
+        row.querySelector('.qty-minus').addEventListener('click', () => {
+          const q = row.querySelector('.qty');
+          const newv = Math.max(0, Number(q.textContent) - 1);
+          q.textContent = String(newv);
+        });
+        itemsContainer.appendChild(row);
+      });
+
+      // show modal
+      modal.style.display = 'flex';
+      // show content view (not thankyou)
+      document.getElementById('modal-content').style.display = 'block';
+      document.getElementById('thankyou').style.display = 'none';
+    }
+
+    function closeModal(){
+      modal.style.display = 'none';
+    }
+
+    openButtons.forEach(b => b.addEventListener('click', openModal));
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) closeModal();
+    });
+
+    // Submit order
+    document.getElementById('submit-order').addEventListener('click', () => {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const note = document.getElementById('cust-note').value.trim();
+
+      // gather items with qty > 0
+      const rows = Array.from(itemsContainer.querySelectorAll('.order-item'));
+      const ordered = [];
+      const allMap = {};
+      MENU.veg.concat(MENU.nonveg).forEach(i => allMap[i.id] = i);
+
+      rows.forEach(r => {
+        const id = r.dataset.id;
+        const qty = Number(r.querySelector('.qty').textContent || 0);
+        if(qty > 0) ordered.push({ ...allMap[id], qty });
+      });
+
+      if(ordered.length === 0){
+        alert('Please select at least one item and quantity before submitting.');
+        return;
+      }
+
+      // build summary
+      let total = 0;
+      let text = `Mamtas Café — Order\nTable: ${tableNum}\n`;
+      if(name) text += `Name: ${name}\n`;
+      if(phone) text += `Phone: ${phone}\n`;
+      text += '\nItems:\n';
+      ordered.forEach(it => {
+        const lineTotal = it.price * it.qty;
+        total += lineTotal;
+        text += ` • ${it.name} x ${it.qty} = ${fmt(lineTotal)}\n`;
+      });
+      text += `\nNotes: ${note || '—'}\n`;
+      text += `\nTotal: ${fmt(total)}\n`;
+      text += `\nTime: ${new Date().toLocaleString()}\n`;
+
+      // show thank you view with summary
+      document.getElementById('modal-content').style.display = 'none';
+      document.getElementById('thankyou').style.display = 'block';
+      document.getElementById('order-summary').textContent = text;
+
+      // attach actions
+      document.getElementById('copy-order').onclick = () => {
+        navigator.clipboard?.writeText(text).then(()=>{
+          alert('Order copied to clipboard.');
+        }).catch(()=>{ prompt('Copy this order', text); });
+      };
+
+      document.getElementById('email-order').onclick = () => {
+        const subject = encodeURIComponent(`New Order — Table ${tableNum}`);
+        const body = encodeURIComponent(text);
+        // mailto may open email client
+        location.href = `mailto:?subject=${subject}&body=${body}`;
+      };
+
+      document.getElementById('close-thanks').onclick = () => {
+        closeModal();
+      };
+
+      // OPTIONAL: store order in localStorage for later retrieval (not sent anywhere)
+      try {
+        const previous = JSON.parse(localStorage.getItem('mamtas_orders') || '[]');
+        previous.push({ table: tableNum, name, phone, note, items: ordered, total, time: new Date().toISOString() });
+        localStorage.setItem('mamtas_orders', JSON.stringify(previous));
+      } catch(e){ /* ignore storage errors */ }
+    });
+
+    // small accessibility: close with Esc
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') {
+        if(modal.style.display === 'flex') closeModal();
+      }
+    });
+
+    /***** Optional: auto-focus if visitor opens with parameter like ?open=1 *****/
+    if(params.get('open') === '1'){
+      openModal();
+    }
+  </script>
+</body>
+</html>
